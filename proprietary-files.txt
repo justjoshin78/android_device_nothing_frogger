@@ -1802,3 +1802,7 @@ vendor/lib64/soundfx/libqcomvoiceprocessing.so
 vendor/lib64/soundfx/libvolumelistener.so
 vendor/lib64/vendor.qti.hardware.AGMIPC@1.0-impl.so
 vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so
+
+# Camera - stock Nothing Camera (replaces Aperture)
+system_ext/etc/permissions/privapp-permissions-NTCamera.xml
+system_ext/priv-app/NTCamera/NTCamera.apk;PRESIGNED;OVERRIDES=Aperture
