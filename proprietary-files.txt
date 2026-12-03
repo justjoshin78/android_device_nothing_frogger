@@ -1806,3 +1806,19 @@ vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so
 # Camera - stock Nothing Camera (replaces Aperture)
 system_ext/etc/permissions/privapp-permissions-NTCamera.xml
 system_ext/priv-app/NTCamera/NTCamera.apk;PRESIGNED;OVERRIDES=Aperture
+
+# Camera - Nothing camera HAL and algorithm libs used by the stock Nothing Camera
+vendor/bin/hw/vendor.noth.hardware.camera-service
+vendor/etc/init/vendor.noth.hardware.camera-service.rc
+vendor/etc/vintf/manifest/vendor.noth.hardware.camera-service.xml
+vendor/lib64/libaipasserbysegmentation.arcsoft.so
+vendor/lib64/libaiphotoeraser.arcsoft.so
+vendor/lib64/libarcsoft_Anti_EyeGlass_Reflection.so
+vendor/lib64/libarcsoft_Anti_Glass_Reflection.so
+vendor/lib64/libcameradecision.so
+vendor/lib64/libflare_reduction.arcsoft.so
+vendor/lib64/libfusioninterpolation.arcsoft.so
+vendor/lib64/liblivephotosr.arcsoft.so
+vendor/lib64/libscenesegmentation.arcsoft.so
+vendor/lib64/vendor.noth.hardware.camera-V1-ndk.so
+vendor/lib64/vendor.noth.hardware.camera-service-impl.so

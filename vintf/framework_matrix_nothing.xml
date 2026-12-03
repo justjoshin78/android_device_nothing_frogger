@@ -11,6 +11,14 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <!-- Camera -->
+    <hal format="aidl" optional="true">
+        <name>vendor.noth.hardware.camera</name>
+        <interface>
+            <name>INtCamService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
     <!-- Biometrics -->
     <hal format="aidl" optional="true">
         <name>vendor.goodix.hardware.biometrics.fingerprint</name>

@@ -1,0 +1,9 @@
+# Nothing camera HAL (vendor.noth.hardware.camera.INtCamService)
+type vendor_hal_noth_camera_service, hal_service_type, protected_service, service_manager_type;
+
+# Served by the camera HAL domain, as on stock
+hal_attribute_service(hal_camera, vendor_hal_noth_camera_service)
+
+# The stock Nothing Camera runs as priv_app on this ROM (not platform-signed)
+allow priv_app vendor_hal_noth_camera_service:service_manager find;
+binder_call(priv_app, hal_camera_server)

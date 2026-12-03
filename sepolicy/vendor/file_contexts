@@ -44,3 +44,6 @@
 # UFS bsg nodes for qseecomd
 /dev/0:0:0:[0-35]                                                  u:object_r:vendor_ufs_lun_bsg_device:s0
 /dev/aw882xx_smartpa                                                u:object_r:nt_audio_aw_device:s0
+
+# Nothing camera HAL runs in the camera HAL domain, as on stock
+/vendor/bin/hw/vendor\.noth\.hardware\.camera-service              u:object_r:hal_camera_default_exec:s0

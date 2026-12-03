@@ -1,2 +1,5 @@
 # QMS
 vendor.qti.qhcp.IQHDC/default                          u:object_r:vendor_hal_qms_service:s0
+
+# Nothing camera HAL (used by the stock Nothing Camera)
+vendor.noth.hardware.camera.INtCamService/default      u:object_r:vendor_hal_noth_camera_service:s0
