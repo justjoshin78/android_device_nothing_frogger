@@ -1,46 +1,23 @@
 # Nothing camera HAL (vendor.noth.hardware.camera.INtCamService)
-#
-# Mirrors stock: the service runs in its own vendor_hal_camera_default
-# domain, talks to the QTI camera provider (hal_camera_default) and calls
-# back into the Nothing Camera app, which runs as platform_app.
 type vendor_hal_noth_camera_service, hal_service_type, protected_service, service_manager_type;
 
-type vendor_hal_camera_default, domain;
-type vendor_hal_camera_default_exec, exec_type, vendor_file_type, file_type;
-init_daemon_domain(vendor_hal_camera_default)
-hal_server_domain(vendor_hal_camera_default, hal_camera)
-hal_client_domain(vendor_hal_camera_default, hal_graphics_allocator)
+# Served from the camera HAL domain. Stock uses a separate domain, but the
+# QTI neverallows on DSP devices and perf HAL keep it in hal_camera_default
+# here. Written out instead of hal_attribute_service() so the app below can
+# look the service up.
+allow hal_camera_server vendor_hal_noth_camera_service:service_manager { add find };
+binder_use(hal_camera_server)
 
-# Service registration. Written out instead of hal_attribute_service() so
-# the app below can look the service up.
-allow vendor_hal_camera_default vendor_hal_noth_camera_service:service_manager { add find };
-binder_use(vendor_hal_camera_default)
+# The service talks to the QTI camera provider, which shares its domain
+binder_call(hal_camera_default, hal_camera_default)
 
-# Nothing Camera (platform_app) uses the service and receives callbacks
+# Nothing Camera runs as platform_app (re-signed with the platform key, as
+# on stock), uses the service and receives callbacks from it
 allow platform_app vendor_hal_noth_camera_service:service_manager find;
-binder_call(platform_app, vendor_hal_camera_default)
-allow vendor_hal_camera_default platform_app:binder call;
+binder_call(platform_app, hal_camera_server)
+allow hal_camera_default platform_app:binder call;
 
-# QTI camera provider <-> Nothing camera service
-binder_call(vendor_hal_camera_default, hal_camera_default)
-binder_call(hal_camera_default, vendor_hal_camera_default)
-
-# Framework camera service
-binder_call(vendor_hal_camera_default, cameraserver)
-allow vendor_hal_camera_default fwk_camera_service:service_manager find;
-allow vendor_hal_camera_default fwk_camera_hwservice:hwservice_manager find;
-
-allow vendor_hal_camera_default hal_graphics_mapper_hwservice:hwservice_manager find;
-allow vendor_hal_camera_default hidl_token_hwservice:hwservice_manager find;
-allow vendor_hal_camera_default vendor_hal_perf2_service:service_manager find;
-
-get_prop(vendor_hal_camera_default, camera_config_prop)
-wakelock_use(vendor_hal_camera_default)
-
-allow vendor_hal_camera_default vendor_data_file:dir create_dir_perms;
-allow vendor_hal_camera_default vendor_data_file:file create_file_perms;
-allow vendor_hal_camera_default vendor_xdsp_device:chr_file r_file_perms;
-allow vendor_hal_camera_default vendor_qdsp_device:chr_file r_file_perms;
-allow vendor_hal_camera_default adsprpcd_file:dir search;
-allow vendor_hal_camera_default proc_meminfo:file r_file_perms;
-allow vendor_hal_camera_default cgroup:file r_file_perms;
+# The Nothing camera service reads camera config props and looks up the
+# framework camera service, as on stock
+get_prop(hal_camera_default, camera_config_prop)
+allow hal_camera_default fwk_camera_service:service_manager find;
