@@ -9,3 +9,8 @@ binder_use(hal_camera_server)
 # The stock Nothing Camera runs as priv_app on this ROM (not platform-signed)
 allow priv_app vendor_hal_noth_camera_service:service_manager find;
 binder_call(priv_app, hal_camera_server)
+
+# The Nothing camera HAL reads camera config props and looks up the
+# framework camera service, as on stock
+get_prop(hal_camera_default, camera_config_prop)
+allow hal_camera_default fwk_camera_service:service_manager find;
