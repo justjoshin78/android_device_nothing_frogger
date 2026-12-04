@@ -1822,3 +1822,4 @@ vendor/lib64/liblivephotosr.arcsoft.so
 vendor/lib64/libscenesegmentation.arcsoft.so
 vendor/lib64/vendor.noth.hardware.camera-V1-ndk.so
 vendor/lib64/vendor.noth.hardware.camera-service-impl.so
+system_ext/lib64/libofflineproc_jni.so

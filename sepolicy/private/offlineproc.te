@@ -1,0 +1,4 @@
+# media.offline: offline post-processing service in cameraserver, used by
+# the Nothing Camera through libofflineproc_jni
+type offlineproc_service, app_api_service, service_manager_type;
+add_service(cameraserver, offlineproc_service)
