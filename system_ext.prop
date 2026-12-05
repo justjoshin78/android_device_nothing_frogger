@@ -14,6 +14,9 @@ ro.bluetooth.leaudio_offload.supported=true
 # Camera
 vendor.camera.aux.packagelist=com.nothing.camera,org.lineageos.aperture,org.lineageos.aperture.dev,org.codeaurora.snapcam
 persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.nothing.camera
+# Nothing Camera writes this as the EXIF Model tag and fails to save
+# processed photos when it is empty. Stock init sets it per project.
+ro.product.brand_device_name=Nothing Phone (4a)
 
 # DPM
 persist.vendor.dpm.feature=11
